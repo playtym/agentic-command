@@ -546,13 +546,6 @@ body {
 @media (max-width: 600px) {
   .secondary-hero-inner {
     grid-template-columns: 1fr;
-    padding: 24px 20px;
-    gap: 20px;
-  }
-  .secondary-hero-divider {
-    width: 100%;
-    height: 1px;
-    margin: 0;
   }
 }
 
@@ -1601,6 +1594,8 @@ body {
   font-weight: 800;
   letter-spacing: -0.9px;
 }
+.tools-swipe-hint { display: none; }
+
 .tools-header p {
   font-size: 0.96rem;
   color: var(--text-muted);
@@ -2596,6 +2591,140 @@ body {
   .step-dot { width: 20px; height: 20px; }
   .step-dot-inner { width: 6px; height: 6px; }
   .savings-value { font-size: 1.05rem; }
+
+  /* ═══════════════════════════════════════════════════
+     SCROLL-SNAP: Full-viewport sections + card carousel
+     ═══════════════════════════════════════════════════ */
+
+  /* Snap on the document scroller; offset for fixed navbar */
+  html { scroll-snap-type: y mandatory; scroll-padding-top: 56px; }
+
+  /* No outer horizontal padding — each section handles its own gutters */
+  .container { padding: 0; }
+  .landing-layout { padding-bottom: 0; }
+
+  /* ── Hero: full viewport ── */
+  .hero-text.hero-banner-card {
+    min-height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    padding: 0 16px;
+  }
+  /* Move hero copy down so kicker clears the fixed navbar */
+  .hero-copy-col { padding-top: 72px; }
+
+  /* ── Stats strip: full-bleed dark screen ── */
+  .secondary-hero {
+    margin-top: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .secondary-hero-inner {
+    border-radius: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px 40px;
+    gap: 36px;
+  }
+  .secondary-hero-divider { display: none; }
+  .secondary-hero-value { font-size: clamp(3.8rem, 18vw, 6rem); letter-spacing: -0.05em; line-height: 1; }
+  .secondary-hero-label { font-size: 0.78rem; letter-spacing: 0.08em; opacity: 0.7; }
+
+  /* ── Tools section: full viewport + horizontal card carousel ── */
+  .tools-section {
+    margin-top: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 16px;
+    padding-top: 72px;
+    padding-bottom: 24px;
+    box-sizing: border-box;
+  }
+  .tools-header { margin-bottom: 20px; }
+  .tools-swipe-hint {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  .tools-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 0 16px 8px;
+    scroll-padding-left: 16px;
+  }
+  .tools-grid::-webkit-scrollbar { display: none; }
+  .flip-card {
+    flex: 0 0 82vw;
+    height: 400px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* ── Copilot: full viewport ── */
+  .copilot-section {
+    margin-top: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 16px 32px;
+    box-sizing: border-box;
+  }
+  .copilot-card { padding: 22px 16px; }
+  .copilot-card h3 { font-size: 1.1rem; }
+
+  /* ── Reviews: full viewport ── */
+  .reviews-section {
+    margin-top: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 16px 32px;
+    box-sizing: border-box;
+  }
+  .reviews-ticker-wrap { height: 260px; }
+
+  /* ── CTA: full viewport ── */
+  .cta-section {
+    margin-top: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 16px 48px;
+    box-sizing: border-box;
+  }
+  .cta-shell { border-radius: 28px; padding: 36px 24px; }
 }
 
 .metric-label { font-size: 1rem; font-weight: 700; text-transform: uppercase; }
